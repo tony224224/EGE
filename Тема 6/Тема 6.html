@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тема 6. Исполнитель «Черепаха»</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/prism.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1><span class="emoji">🐢</span>Тема 6. Исполнитель «Черепаха»</h1>
+        <p>Построение фигур на координатной плоскости и подсчёт целочисленных точек</p>
+    </header>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#intro">📝 Условие задания</a></li>
+            <li><a href="#python">🐍 Решение на Python</a></li>
+            <li><a href="#sets">⚖️ Пересечение и объединение фигур</a></li>
+            <li><a href="#functions">📚 Функции библиотеки turtle</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section id="intro" class="section">
+            <h2><span class="emoji">📝</span>Условие задания</h2>
+            <div class="task-card">
+                <h4>Задача:</h4>
+                <p>
+                    Исполнитель Черепаха действует на плоскости с декартовой системой координат.
+                    В начальный момент Черепаха находится в начале координат, её голова направлена вдоль
+                    положительного направления оси ординат, хвост опущен. При опущенном хвосте Черепаха оставляет
+                    на поле след в виде линии. В каждый конкретный момент известно положение исполнителя и
+                    направление его движения.
+                </p>
+                <p>
+                    У исполнителя существует две команды:<br>
+                    <strong>Вперёд n</strong> (где n — целое число), вызывающая передвижение Черепахи на n единиц в
+                    том направлении, куда указывает её голова;<br>
+                    <strong>Направо m</strong> (где m — целое число), вызывающая изменение направления движения на
+                    m градусов по часовой стрелке.
+                </p>
+                <p>
+                    Запись <code>Повтори k [Команда1 Команда2 … КомандаS]</code> означает, что последовательность
+                    из S команд повторится k раз (где k — целое число).
+                </p>
+                <p>
+                    Черепахе был дан для исполнения следующий алгоритм:<br>
+                    <code>Направо 45 Повтори 7 [Вперёд 5 Направо 45 Вперёд 10 Направо 135]</code>.
+                </p>
+                <p>
+                    Определите, сколько точек с целочисленными координатами будут находиться внутри области,
+                    которая ограничена линией, заданной алгоритмом. Точки на линии учитывать не следует.
+                </p>
+            </div>
+        </section>
+
+        <section id="python" class="section">
+            <h2><span class="emoji">🐍</span>Решение на Python</h2>
+            <div class="success">
+                <strong>💡 Подсказка:</strong> Изначально черепаха находится в точке (0, 0) декартовой системы
+                координат и направлена вправо.
+            </div>
+            <div class="pre-code">
+                <pre class="line-numbers match-braces" data-download-link><code class="language-python">from turtle import *
+# Отключает анимацию черепахи (Рисунок выводится сразу)
+tracer(0)
+# Коэффициент, для увеличения масштаба изображения
+koef = 20
+
+# Алгоритм рисования фигуры
+right(45)
+for i in range(7):
+    forward(5 * koef)
+    right(45)
+    forward(10 * koef)
+    right(135)
+
+# Алгоритм рисования сетки
+up()
+for x in range(-50, 50):
+    for y in range(-50, 50):
+        goto(x * koef, y * koef)
+        dot(3)
+exitonclick()</code></pre>
+            </div>
+        </section>
+
+        <section id="sets" class="section">
+            <h2><span class="emoji">⚖️</span>Пересечение и объединение фигур</h2>
+            <p>
+                Если Черепаха рисует несколько фигур (или алгоритм содержит несколько областей), в условии
+                часто просят посчитать точки не в одной фигуре, а в их <strong>объединении</strong> или
+                <strong>пересечении</strong>. Это два разных множества точек, и путать их нельзя.
+            </p>
+            <p>
+                Черепаха рисует фигуры в специальном графическом режиме, поэтому наглядно покажем разницу на
+                рисунках. На обоих рисунках одни и те же фигуры: A — прямоугольник
+                <code>0 ≤ x ≤ 6, 0 ≤ y ≤ 4</code>, B — прямоугольник <code>3 ≤ x ≤ 9, 2 ≤ y ≤ 6</code>.
+                Точки на рисунках — узлы с целыми координатами.
+            </p>
+            <h3>Объединение A ∪ B</h3>
+            <p>
+                В <strong>объединение</strong> входят точки, принадлежащие <strong>хотя бы одной</strong> из фигур:
+                или A, или B, или обеим сразу.
+            </p>
+            <div style="text-align: center; margin: 20px 0;">
+                <svg viewBox="0 0 480 360" style="width: 100%; max-width: 560px; height: auto; background: #fff; border: 1px solid #ccc; border-radius: 8px;" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Объединение двух прямоугольников">
+                    <defs>
+                        <pattern id="lattice-union" x="20" y="-20" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <circle cx="20" cy="20" r="2" fill="#555"/>
+                        </pattern>
+                    </defs>
+                    <rect x="30" y="30" width="420" height="300" fill="url(#lattice-union)"/>
+                    <polygon points="40,160 160,160 160,80 400,80 400,240 280,240 280,320 40,320" fill="#8b5cf6" fill-opacity="0.4" stroke="#6d28d9" stroke-width="2.5"/>
+                    <rect x="40" y="160" width="240" height="160" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <rect x="160" y="80" width="240" height="160" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <line x1="40" y1="330" x2="40" y2="25" stroke="#000" stroke-width="1.5"/>
+                    <line x1="30" y1="320" x2="455" y2="320" stroke="#000" stroke-width="1.5"/>
+                    <g font-size="12" fill="#000" text-anchor="middle">
+                        <text x="40" y="340">0</text>
+                        <text x="80" y="340">1</text>
+                        <text x="120" y="340">2</text>
+                        <text x="160" y="340">3</text>
+                        <text x="200" y="340">4</text>
+                        <text x="240" y="340">5</text>
+                        <text x="280" y="340">6</text>
+                        <text x="320" y="340">7</text>
+                        <text x="360" y="340">8</text>
+                        <text x="400" y="340">9</text>
+                        <text x="440" y="340">10</text>
+                    </g>
+                    <g font-size="12" fill="#000" text-anchor="end">
+                        <text x="30" y="324">0</text>
+                        <text x="30" y="284">1</text>
+                        <text x="30" y="244">2</text>
+                        <text x="30" y="204">3</text>
+                        <text x="30" y="164">4</text>
+                        <text x="30" y="124">5</text>
+                        <text x="30" y="84">6</text>
+                        <text x="30" y="44">7</text>
+                    </g>
+                    <text x="60" y="302" font-size="22" font-weight="bold" fill="#1d4ed8">A</text>
+                    <text x="370" y="108" font-size="22" font-weight="bold" fill="#c2410c">B</text>
+                    <text x="220" y="205" font-size="16" font-weight="bold" fill="#4c1d95" text-anchor="middle">A ∪ B</text>
+                    <text x="465" y="324" font-size="14" font-style="italic">x</text>
+                    <text x="46" y="20" font-size="14" font-style="italic">y</text>
+                </svg>
+            </div>
+            <p>
+                <span style="color: #6d28d9;"><strong>Фиолетовая область</strong></span> — объединение: вся площадь,
+                занятая хотя бы одной из фигур. Логическая операция — <span class="code">or</span> («или»).
+                Количество точек: <span class="code">|A ∪ B| = |A| + |B| − |A ∩ B| = 35 + 35 − 12 = 58</span>.
+                Общие точки при сложении считаются дважды, поэтому их нужно один раз вычесть.
+            </p>
+            <h3>Пересечение A ∩ B</h3>
+            <p>
+                В <strong>пересечение</strong> входят точки, принадлежащие <strong>одновременно обеим</strong>
+                фигурам — только общая часть A и B.
+            </p>
+            <div style="text-align: center; margin: 20px 0;">
+                <svg viewBox="0 0 480 360" style="width: 100%; max-width: 560px; height: auto; background: #fff; border: 1px solid #ccc; border-radius: 8px;" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif" role="img" aria-label="Пересечение двух прямоугольников">
+                    <defs>
+                        <pattern id="lattice-inter" x="20" y="-20" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <circle cx="20" cy="20" r="2" fill="#555"/>
+                        </pattern>
+                    </defs>
+                    <rect x="30" y="30" width="420" height="300" fill="url(#lattice-inter)"/>
+                    <rect x="40" y="160" width="240" height="160" fill="none" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <rect x="160" y="80" width="240" height="160" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="6 4"/>
+                    <rect x="160" y="160" width="120" height="80" fill="#22c55e" fill-opacity="0.5" stroke="#15803d" stroke-width="2.5"/>
+                    <line x1="40" y1="330" x2="40" y2="25" stroke="#000" stroke-width="1.5"/>
+                    <line x1="30" y1="320" x2="455" y2="320" stroke="#000" stroke-width="1.5"/>
+                    <g font-size="12" fill="#000" text-anchor="middle">
+                        <text x="40" y="340">0</text>
+                        <text x="80" y="340">1</text>
+                        <text x="120" y="340">2</text>
+                        <text x="160" y="340">3</text>
+                        <text x="200" y="340">4</text>
+                        <text x="240" y="340">5</text>
+                        <text x="280" y="340">6</text>
+                        <text x="320" y="340">7</text>
+                        <text x="360" y="340">8</text>
+                        <text x="400" y="340">9</text>
+                        <text x="440" y="340">10</text>
+                    </g>
+                    <g font-size="12" fill="#000" text-anchor="end">
+                        <text x="30" y="324">0</text>
+                        <text x="30" y="284">1</text>
+                        <text x="30" y="244">2</text>
+                        <text x="30" y="204">3</text>
+                        <text x="30" y="164">4</text>
+                        <text x="30" y="124">5</text>
+                        <text x="30" y="84">6</text>
+                        <text x="30" y="44">7</text>
+                    </g>
+                    <text x="60" y="302" font-size="22" font-weight="bold" fill="#1d4ed8">A</text>
+                    <text x="370" y="108" font-size="22" font-weight="bold" fill="#c2410c">B</text>
+                    <text x="220" y="205" font-size="16" font-weight="bold" fill="#14532d" text-anchor="middle">A ∩ B</text>
+                    <text x="465" y="324" font-size="14" font-style="italic">x</text>
+                    <text x="46" y="20" font-size="14" font-style="italic">y</text>
+                </svg>
+            </div>
+            <p>
+                <span style="color: #15803d;"><strong>Зелёная область</strong></span> — пересечение: часть плоскости,
+                принадлежащая и A, и B. Логическая операция — <span class="code">and</span> («и»).
+                Количество точек: <span class="code">|A ∩ B| = 4 · 3 = 12</span>
+                (<code>3 ≤ x ≤ 6, 2 ≤ y ≤ 4</code>).
+            </p>
+            <div class="warning">
+                <strong>⚠️ Внимание:</strong> внимательно читайте условие — «внутри объединения» и «внутри
+                пересечения» дают разные ответы. Также обращайте внимание, нужно ли учитывать точки на границах
+                фигур («включая точки на границах» или «точки на линии учитывать не следует»): от этого зависят
+                знаки <code>&lt;</code> / <code>&lt;=</code> в условиях.
+            </div>
+        </section>
+
+        <section id="functions" class="section">
+            <h2><span class="emoji">📚</span>Функции библиотеки turtle</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Функция</th>
+                        <th>Описание</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><span class="code">screensize(длина, ширина, цвет_окна)</span></td>
+                        <td>Устанавливает размеры окна для отрисовки. Цвет окна можно задавать как <span class="code">'white'</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">forward(длина)</span></td>
+                        <td>Перемещает черепаху вперёд на определённое расстояние (в пикселях). Аналог функции: <span class="code">fd(длина)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">backward(длина)</span></td>
+                        <td>Перемещает черепаху назад на определённое расстояние (в пикселях). Аналог функции: <span class="code">bk(длина)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">right(угол)</span></td>
+                        <td>Поворачивает черепаху вправо на определённый угол (в градусах). Аналог функции: <span class="code">rt(угол)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">left(угол)</span></td>
+                        <td>Поворачивает черепаху влево на определённый угол (в градусах). Аналог функции: <span class="code">lt(угол)</span>.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">exitonclick()</span></td>
+                        <td>Ожидает клика мышью, после которого завершает выполнение программы.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">hideturtle()</span></td>
+                        <td>Убирает изображение черепахи с экрана.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">goto(x, y)</span></td>
+                        <td>Перемещает черепаху в координаты (x, y).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">up()</span></td>
+                        <td>Поднимает хвост черепахи. Все перемещения черепахи не отображаются на экране.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">down()</span></td>
+                        <td>Опускает хвост черепахи. Все перемещения черепахи оставляют след на экране.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">dot(размер_точки)</span></td>
+                        <td>Рисует на экране точку заданного размера.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="code">update()</span></td>
+                        <td>Обновляет рисунок после рисования.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+<script src="../assets/js/prism.js"></script>
+</body>
+</html>
