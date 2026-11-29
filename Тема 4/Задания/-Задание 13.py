@@ -1,4 +1,4 @@
-answer = "3"
+answer = '000'
 
 
 from tests.conftest import result_register
