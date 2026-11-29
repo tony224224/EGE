@@ -20,7 +20,7 @@ exitonclick()
 
 
 
-answer = 56
+answer = 67
 
 #
 
