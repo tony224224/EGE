@@ -1,18 +1,13 @@
 # Решение
 from itertools import product
-count = 1
-for s in product('БКФЦ',repeat=5):
-    if count == 239:
-        print(''.join(s))
-        break
-    count += 1
+print(list(product('БКЦФ',repeat=5))[238])
 
 
 
 
 
 
-answer = 'БЦФЦБ'
+answer ='БФЦФЦ'
 
 #
 
