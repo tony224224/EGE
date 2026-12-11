@@ -12,7 +12,7 @@ for s in product('БКФЦ',repeat=5):
 
 
 
-answer = БЦФЦБ
+answer = 'БЦФЦБ'
 
 #
 
